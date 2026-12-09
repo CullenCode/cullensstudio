@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e7">
+    <meta name="description" content="Search and explore Cullen's Spotify extended streaming history.">
+    <title>Cullen's Extended History — Cullen's Studio</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="../">CULLEN<span>’</span>S STUDIO</a>
+      <a class="back-link" href="../">Back to the studio <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-art" role="img" aria-label="A relaxed lounge with leafy plants, friends in sunglasses, and cattle dogs"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">A PERSONAL ARCHIVE · 2018—2026</p>
+          <h1 id="page-title">Cullen’s<br><em>Extended History</em></h1>
+          <p>Every track, episode, and chapter has a place. Search the listening years, find a familiar sound, or wander through the archive.</p>
+          <a class="hero-link" href="#archive">Explore the archive <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="archive-section" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE LISTENING ROOM</p>
+            <h2 id="archive-title">A life in listening<span>.</span></h2>
+          </div>
+          <p class="archive-intro">Search by title, artist, album, or show. Combine filters, sort the results, and download a CSV of your matches.</p>
+        </div>
+
+        <aside class="public-notice" aria-label="Public data notice">
+          <span class="notice-mark" aria-hidden="true">!</span>
+          <p><strong>This archive is public.</strong> It includes the full Spotify listening history selected for publication. Network address, connection country, and device platform are not included.</p>
+        </aside>
+
+        <div class="stats" id="stats" aria-label="Archive summary">
+          <div><span>Listening records</span><strong id="record-count">Loading…</strong></div>
+          <div><span>Time listened</span><strong id="listening-total">—</strong></div>
+          <div><span>Date range</span><strong id="date-range">—</strong></div>
+          <div><span>Matching records</span><strong id="match-count">—</strong></div>
+        </div>
+
+        <form class="filters" id="filters" role="search">
+          <label class="search-field">Search the archive
+            <input id="query" type="search" maxlength="120" placeholder="Track, artist, album, or show" autocomplete="off">
+          </label>
+          <label>Year
+            <select id="year"><option value="">All years</option></select>
+          </label>
+          <label>Type
+            <select id="kind">
+              <option value="">All types</option>
+              <option value="track">Tracks</option>
+              <option value="episode">Podcasts</option>
+              <option value="audiobook">Audiobooks</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Export section
+            <select id="section">
+              <option value="">Audio + Video</option>
+              <option value="audio">Audio</option>
+              <option value="video">Video</option>
+            </select>
+          </label>
+          <label>Skipped
+            <select id="skipped">
+              <option value="">Any</option>
+              <option value="yes">Skipped</option>
+              <option value="no">Not skipped</option>
+            </select>
+          </label>
+          <label>Sort by
+            <select id="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="longest">Longest plays</option>
+              <option value="shortest">Shortest plays</option>
+            </select>
+          </label>
+          <button class="reset-button" id="reset" type="reset">Clear filters</button>
+        </form>
+
+        <div class="results-heading">
+          <div><h3>Listening sessions</h3><p id="result-summary" aria-live="polite">Preparing your archive…</p></div>
+          <button class="download-button" id="download" type="button" disabled>Download filtered CSV <span aria-hidden="true">↓</span></button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite">Loading the archive…</div>
+        <div id="results" class="results"></div>
+        <nav class="pagination" aria-label="History result pages">
+          <button id="previous" type="button" disabled>← Previous</button>
+          <span id="page-label">Page 1</span>
+          <button id="next" type="button" disabled>Next →</button>
+        </nav>
+        <p class="attribution">History supplied by a Spotify Extended Streaming History export. Spotify is not affiliated with Cullen’s Studio.</p>
+      </section>
+    </main>
+
+    <footer><a href="../">Cullen’s Studio</a><span>Keep good records. Keep good company.</span></footer>
+  </body>
+</html>

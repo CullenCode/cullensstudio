@@ -54,6 +54,7 @@ export default function Home() {
           <a href="#about">Kitchen</a>
           <Link href="/about-us">About Us</Link>
           <Link href="/plants">Plants</Link>
+          <a href={`${basePath}/cullens-extended-history/`}>Extended History</a>
         </nav>
       </header>
 

@@ -1,0 +1,54 @@
+{
+  "recordCount": 239524,
+  "totalDurationMs": 43781698676,
+  "rangeStart": "2018-05-16T17:58:55.000Z",
+  "rangeEnd": "2026-12-07T17:25:21.000Z",
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "countsByYear": {
+    "2018": 17119,
+    "2019": 31899,
+    "2020": 42305,
+    "2021": 41717,
+    "2022": 25926,
+    "2023": 15961,
+    "2024": 18089,
+    "2025": 25963,
+    "2026": 20545
+  },
+  "countsByKind": {
+    "audiobook": 782,
+    "episode": 1494,
+    "other": 1,
+    "track": 237247
+  },
+  "countsBySection": {
+    "audio": 238876,
+    "video": 648
+  },
+  "fields": [
+    "playedAt",
+    "year",
+    "kind",
+    "sourceSection",
+    "title",
+    "artistOrShow",
+    "albumOrCollection",
+    "spotifyUri",
+    "durationMs",
+    "skipped",
+    "shuffle",
+    "offline",
+    "reasonStart",
+    "reasonEnd"
+  ]
+}
