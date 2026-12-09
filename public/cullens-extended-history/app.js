@@ -173,7 +173,6 @@
     byId("page-label").textContent = `Page ${state.page} of ${pages}`;
     byId("previous").disabled = state.page <= 1;
     byId("next").disabled = state.page >= pages;
-    byId("download").disabled = state.matches.length === 0;
     byId("status").textContent = "";
     byId("status").className = "status";
     const results = byId("results");
@@ -184,41 +183,6 @@
       empty.textContent = "No listening records match these filters. Try broadening your search.";
       results.append(empty);
     }
-  }
-
-  function csvCell(value) {
-    const text = value === null || value === undefined ? "" : String(value);
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-
-  function downloadCsv() {
-    const columns = [
-      ["playedAt", fields.playedAt],
-      ["year", fields.year],
-      ["type", fields.kind],
-      ["sourceSection", fields.sourceSection],
-      ["title", fields.title],
-      ["artistOrShow", fields.artistOrShow],
-      ["albumOrCollection", fields.albumOrCollection],
-      ["spotifyUri", fields.spotifyUri],
-      ["durationMs", fields.durationMs],
-      ["skipped", fields.skipped],
-      ["shuffle", fields.shuffle],
-      ["offline", fields.offline],
-      ["reasonStart", fields.reasonStart],
-      ["reasonEnd", fields.reasonEnd],
-    ];
-    const lines = [columns.map(([name]) => csvCell(name)).join(",")];
-    state.matches.forEach((record) => {
-      lines.push(columns.map(([, index]) => csvCell(record[index])).join(","));
-    });
-    const blob = new Blob(["\uFEFF", lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "cullens-extended-history.csv";
-    link.click();
-    URL.revokeObjectURL(url);
   }
 
   byId("filters").addEventListener("submit", (event) => event.preventDefault());
@@ -233,7 +197,6 @@
   });
   byId("previous").addEventListener("click", () => { state.page -= 1; render(); });
   byId("next").addEventListener("click", () => { state.page += 1; render(); });
-  byId("download").addEventListener("click", downloadCsv);
 
   async function start() {
     try {
